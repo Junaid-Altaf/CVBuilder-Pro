@@ -1,0 +1,168 @@
+/* Google Fonts are loaded via <link> in index.html */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --cv-primary: #2563eb;
+    --cv-accent:  #7c3aed;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    @apply bg-slate-100 text-slate-900;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  input, textarea, select { outline: none; }
+  textarea { resize: vertical; }
+}
+
+/* ── Reusable component classes ────────────────────────────────────────────── */
+@layer components {
+  .input {
+    @apply w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white
+           focus:border-blue-400 focus:ring-2 focus:ring-blue-100
+           placeholder:text-slate-400 transition-all duration-150;
+  }
+
+  .label {
+    @apply block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700
+           text-white text-sm font-semibold rounded-lg transition-colors duration-150
+           disabled:opacity-60 disabled:cursor-wait;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-3 py-2 bg-slate-100 hover:bg-slate-200
+           text-slate-700 text-sm font-medium rounded-lg transition-colors duration-150;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1.5 text-sm font-medium
+           text-slate-600 hover:bg-slate-100 rounded-lg transition-colors duration-150;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-1 p-1.5 text-slate-400
+           hover:text-red-500 hover:bg-red-50 rounded-md transition-colors duration-150;
+  }
+
+  .card {
+    @apply bg-white border border-slate-200 rounded-xl overflow-hidden;
+  }
+
+  .section-tag {
+    @apply text-[10px] font-bold uppercase tracking-widest text-slate-400;
+  }
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar               { width: 5px; height: 5px; }
+::-webkit-scrollbar-track         { background: transparent; }
+::-webkit-scrollbar-thumb         { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover   { background: #94a3b8; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CV PREVIEW
+═══════════════════════════════════════════════════════════════════════════ */
+
+/* A4 dimensions at 96 dpi */
+.cv-paper {
+  width:      794px;
+  min-height: 1123px;
+  background: white;
+  position:   relative;
+}
+
+/* Font family overrides */
+[data-font="inter"]        { font-family: 'Inter',        system-ui, sans-serif; }
+[data-font="merriweather"] { font-family: 'Merriweather', Georgia,   serif;      }
+[data-font="roboto"]       { font-family: 'Roboto',       system-ui, sans-serif; }
+
+/* Font size overrides */
+[data-fsize="sm"] { font-size: 11px; }
+[data-fsize="md"] { font-size: 12.5px; }
+[data-fsize="lg"] { font-size: 14px; }
+
+/* Line spacing overrides */
+[data-spacing="compact"]  { line-height: 1.4; }
+[data-spacing="normal"]   { line-height: 1.6; }
+[data-spacing="relaxed"]  { line-height: 1.8; }
+
+/* Dynamic theme colors via CSS custom properties */
+.cv-primary-bg    { background-color: var(--cv-primary) !important; }
+.cv-primary-text  { color: var(--cv-primary) !important; }
+.cv-primary-border{ border-color:     var(--cv-primary) !important; }
+.cv-accent-text   { color: var(--cv-accent)  !important; }
+.cv-primary-fill  { background-color: var(--cv-primary) !important; }
+
+/* Skill bars */
+.cv-skill-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--cv-primary);
+  transition: width 0.6s ease;
+}
+
+/* Achievement bullet */
+.cv-bullet::before {
+  content: '▪';
+  color: var(--cv-primary);
+  margin-right: 6px;
+  font-size: 0.85em;
+}
+
+/* Page-break safety */
+.cv-section       { page-break-inside: avoid; }
+.cv-exp-item      { page-break-inside: avoid; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PRINT MEDIA — pixel-perfect PDF output
+   Usage: Click "Print PDF" → Browser Print → Save as PDF
+═══════════════════════════════════════════════════════════════════════════ */
+@media print {
+  @page {
+    size:   A4;
+    margin: 0;
+  }
+
+  /* Force exact colour reproduction in print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust:         exact !important;
+    color-adjust:               exact !important;
+  }
+
+  body { background: white !important; }
+
+  /* Hide everything except the live preview */
+  .no-print,
+  .app-header,
+  .editor-panel,
+  .preview-controls,
+  .preview-toolbar {
+    display: none !important;
+  }
+
+  /* Allow the preview to fill the full page */
+  .preview-panel {
+    background: white !important;
+    padding:    0 !important;
+    overflow:   visible !important;
+  }
+
+  .cv-paper {
+    width:      100%;
+    min-height: 100%;
+    box-shadow: none !important;
+    transform:  none !important;
+  }
+}
